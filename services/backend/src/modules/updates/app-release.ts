@@ -2,9 +2,10 @@
 import packageJson from '../../../../../package.json';
 
 export const APP_VERSION = packageJson.version;
-export const APP_RELEASES_URL = 'https://github.com/DeathofBrain/maa-verge/releases';
-const API = 'https://api.github.com/repos/DeathofBrain/maa-verge/releases';
-const REPOSITORY = 'https://github.com/DeathofBrain/maa-verge';
+const CANONICAL_REPOSITORY = 'https://github.com/maa-verge/maa-verge';
+const LEGACY_REPOSITORY = 'https://github.com/DeathofBrain/maa-verge';
+export const APP_RELEASES_URL = `${CANONICAL_REPOSITORY}/releases`;
+const API = 'https://api.github.com/repos/maa-verge/maa-verge/releases';
 const PAGE_SIZE = 100;
 const MAX_PAGES = 10;
 
@@ -72,11 +73,14 @@ export function compareAppVersions(a: string, b: string): number {
 }
 
 function canonicalUrl(value: unknown, segments: string[]): string {
-  const expected = `${REPOSITORY}/${segments.map((segment) => encodeURIComponent(segment)).join('/')}`;
+  const suffix = `/${segments.map((segment) => encodeURIComponent(segment)).join('/')}`;
+  const expected = [`${LEGACY_REPOSITORY}${suffix}`, `${CANONICAL_REPOSITORY}${suffix}`];
   // '+' is a literal path character, and GitHub may return it unescaped in SemVer build tags.
-  if (value !== expected && value !== expected.replaceAll('%2B', '+'))
-    throw new Error('应用发布或安装包地址不是项目的可信 GitHub 地址');
-  return expected;
+  const accepted = expected.find(
+    (address) => value === address || value === address.replaceAll('%2B', '+'),
+  );
+  if (!accepted) throw new Error('应用发布或安装包地址不是项目的可信 GitHub 地址');
+  return `${CANONICAL_REPOSITORY}${suffix}`;
 }
 function hostArchitecture(value: string): AppReleaseAsset['arch'] | undefined {
   if (['x64', 'amd64', 'x86_64'].includes(value.toLowerCase())) return 'x64';

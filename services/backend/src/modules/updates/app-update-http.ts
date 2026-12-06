@@ -21,7 +21,8 @@ import {
   type MirrorChyanPreferences,
 } from './mirrorchyan';
 
-const REPOSITORY = '/DeathofBrain/maa-verge/releases/';
+const REPOSITORY = '/maa-verge/maa-verge/releases/';
+const LEGACY_REPOSITORY = '/DeathofBrain/maa-verge/releases/';
 const MAX_WIRE_METADATA = 3 * 1024 * 1024;
 
 function trustedUrl(address: string): URL | undefined {
@@ -44,7 +45,19 @@ export function appAssetRedirect(address: string): boolean {
     ) ||
       (url.hostname === 'github.com' &&
         !url.search &&
-        url.pathname.startsWith(REPOSITORY + 'download/'))),
+        (url.pathname.startsWith(REPOSITORY + 'download/') ||
+          url.pathname.startsWith(LEGACY_REPOSITORY + 'download/')))),
+  );
+}
+
+function appApiRedirect(address: string, source: string): boolean {
+  const url = trustedUrl(address);
+  const original = trustedUrl(source);
+  if (!url || !original || url.hostname !== 'api.github.com' || url.search !== original.search)
+    return false;
+  return (
+    url.pathname === '/repositories/1426771759/releases' ||
+    url.pathname === '/repos/maa-verge/maa-verge/releases'
   );
 }
 
@@ -130,13 +143,15 @@ export class AppUpdateHttp {
       }
       const url =
         params.operation === 'releases'
-          ? `https://api.github.com/repos/DeathofBrain/maa-verge/releases?per_page=100&page=${params.page}`
+          ? `https://api.github.com/repos/maa-verge/maa-verge/releases?per_page=100&page=${params.page}`
           : `https://github.com${REPOSITORY}download/${params.tag}/${archive ? params.name : 'latest.json'}`;
       const restricted = restrictDownloadFetch(
         fetcher,
         (address, redirected) =>
           redirected
-            ? params.operation !== 'releases' && appAssetRedirect(address)
+            ? params.operation === 'releases'
+              ? appApiRedirect(address, url)
+              : appAssetRedirect(address)
             : address === url,
         active.abort.signal,
       );
