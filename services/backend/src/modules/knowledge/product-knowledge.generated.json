@@ -4,7 +4,7 @@
   "sources": [
     {
       "file": "docs/app-updates.md",
-      "sha256": "21ed12862d54099f13244e54eacf742f1b48ca5f75bcee89229f3c078d4b8ce1"
+      "sha256": "9d9a72d8e4d6d394ecd08eeeea06156ce376431ba14e8be8e975a03e1b5f40bb"
     },
     {
       "file": "docs/connection-settings.md",
@@ -84,7 +84,7 @@
       "source": {
         "file": "docs/app-updates.md",
         "pointer": "L37-L50",
-        "sha256": "21ed12862d54099f13244e54eacf742f1b48ca5f75bcee89229f3c078d4b8ce1"
+        "sha256": "9d9a72d8e4d6d394ecd08eeeea06156ce376431ba14e8be8e975a03e1b5f40bb"
       }
     },
     {
@@ -111,7 +111,7 @@
       "source": {
         "file": "docs/app-updates.md",
         "pointer": "L61-L91",
-        "sha256": "21ed12862d54099f13244e54eacf742f1b48ca5f75bcee89229f3c078d4b8ce1"
+        "sha256": "9d9a72d8e4d6d394ecd08eeeea06156ce376431ba14e8be8e975a03e1b5f40bb"
       }
     },
     {
@@ -138,7 +138,7 @@
       "source": {
         "file": "docs/app-updates.md",
         "pointer": "L92-L93",
-        "sha256": "21ed12862d54099f13244e54eacf742f1b48ca5f75bcee89229f3c078d4b8ce1"
+        "sha256": "9d9a72d8e4d6d394ecd08eeeea06156ce376431ba14e8be8e975a03e1b5f40bb"
       }
     },
     {
@@ -165,7 +165,7 @@
       "source": {
         "file": "docs/app-updates.md",
         "pointer": "L5-L32",
-        "sha256": "21ed12862d54099f13244e54eacf742f1b48ca5f75bcee89229f3c078d4b8ce1"
+        "sha256": "9d9a72d8e4d6d394ecd08eeeea06156ce376431ba14e8be8e975a03e1b5f40bb"
       }
     },
     {
@@ -192,7 +192,7 @@
       "source": {
         "file": "docs/app-updates.md",
         "pointer": "L33-L36",
-        "sha256": "21ed12862d54099f13244e54eacf742f1b48ca5f75bcee89229f3c078d4b8ce1"
+        "sha256": "9d9a72d8e4d6d394ecd08eeeea06156ce376431ba14e8be8e975a03e1b5f40bb"
       }
     },
     {
@@ -219,7 +219,7 @@
       "source": {
         "file": "docs/app-updates.md",
         "pointer": "L102-L105",
-        "sha256": "21ed12862d54099f13244e54eacf742f1b48ca5f75bcee89229f3c078d4b8ce1"
+        "sha256": "9d9a72d8e4d6d394ecd08eeeea06156ce376431ba14e8be8e975a03e1b5f40bb"
       }
     },
     {
@@ -244,7 +244,7 @@
       "source": {
         "file": "docs/app-updates.md",
         "pointer": "L1-L4",
-        "sha256": "21ed12862d54099f13244e54eacf742f1b48ca5f75bcee89229f3c078d4b8ce1"
+        "sha256": "9d9a72d8e4d6d394ecd08eeeea06156ce376431ba14e8be8e975a03e1b5f40bb"
       }
     },
     {
@@ -273,7 +273,7 @@
       "source": {
         "file": "docs/app-updates.md",
         "pointer": "L51-L60",
-        "sha256": "21ed12862d54099f13244e54eacf742f1b48ca5f75bcee89229f3c078d4b8ce1"
+        "sha256": "9d9a72d8e4d6d394ecd08eeeea06156ce376431ba14e8be8e975a03e1b5f40bb"
       }
     },
     {
@@ -286,21 +286,21 @@
         "信任与版本边界",
         "app-updates"
       ],
-      "text": "应用与核心更新 > 信任与版本边界\n文档片段保留原始描述和缺口；可能与更新的专项文档存在差异，不能据此推断真实设备已验收。\n## 信任与版本边界\n\n应用只从 [DeathofBrain/maa-verge](https://github.com/DeathofBrain/maa-verge/releases) 查询已发布版本，再读取所选标签自己的 `latest.json`。清单、平台/架构/安装器对应文件名、版本和 GitHub 资产登记必须匹配；包下载只跟随官方 GitHub 附件 CDN 的 HTTPS 重定向。元数据最多 4 MiB，单包最多 1 GiB，下载核对登记大小并限制停滞时间。\n\n发行列表、`latest.json` 与更新包的 HTTP 传输通过桌面宿主专用 RPC 委托 Bun，复用 `createComponentFetch`、`downloadArchive` 和已保存的下载代理设置。前端桥拒绝该宿主请求；Bun 限定官方来源并自行选择下载暂存路径，不提供任意网址下载或任意路径写入接口。Rust 保留仓库、平台、资产大小和版本验证；签名通过后的缓存提交、安装尝试标记、离线启动恢复与安装继续由 Rust 持有。\n\n桌面内置 Tauri 更新公钥，要求 minisign 签名同时绑定包内容与版本；下载完成和安装前分别验证，缺失/错误签名、错误架构、安装器错配或版本回退均拒绝安装。`SHA256SUMS.txt` 供手动校验，不能替代更新签名。业务库不随应用安装回滚。",
+      "text": "应用与核心更新 > 信任与版本边界\n文档片段保留原始描述和缺口；可能与更新的专项文档存在差异，不能据此推断真实设备已验收。\n## 信任与版本边界\n\n应用只从 [maa-verge/maa-verge](https://github.com/maa-verge/maa-verge/releases) 查询已发布版本，再读取所选标签自己的 `latest.json`。清单、平台/架构/安装器对应文件名、版本和 GitHub 资产登记必须匹配；包下载只跟随官方 GitHub 附件 CDN 的 HTTPS 重定向。元数据最多 4 MiB，单包最多 1 GiB，下载核对登记大小并限制停滞时间。\n\n发行列表、`latest.json` 与更新包的 HTTP 传输通过桌面宿主专用 RPC 委托 Bun，复用 `createComponentFetch`、`downloadArchive` 和已保存的下载代理设置。前端桥拒绝该宿主请求；Bun 限定官方来源并自行选择下载暂存路径，不提供任意网址下载或任意路径写入接口。Rust 保留仓库、平台、资产大小和版本验证；签名通过后的缓存提交、安装尝试标记、离线启动恢复与安装继续由 Rust 持有。\n\n桌面内置 Tauri 更新公钥，要求 minisign 签名同时绑定包内容与版本；下载完成和安装前分别验证，缺失/错误签名、错误架构、安装器错配或版本回退均拒绝安装。`SHA256SUMS.txt` 供手动校验，不能替代更新签名。业务库不随应用安装回滚。",
       "data": {
         "category": "documentation",
         "headingPath": [
           "应用与核心更新",
           "信任与版本边界"
         ],
-        "content": "## 信任与版本边界\n\n应用只从 [DeathofBrain/maa-verge](https://github.com/DeathofBrain/maa-verge/releases) 查询已发布版本，再读取所选标签自己的 `latest.json`。清单、平台/架构/安装器对应文件名、版本和 GitHub 资产登记必须匹配；包下载只跟随官方 GitHub 附件 CDN 的 HTTPS 重定向。元数据最多 4 MiB，单包最多 1 GiB，下载核对登记大小并限制停滞时间。\n\n发行列表、`latest.json` 与更新包的 HTTP 传输通过桌面宿主专用 RPC 委托 Bun，复用 `createComponentFetch`、`downloadArchive` 和已保存的下载代理设置。前端桥拒绝该宿主请求；Bun 限定官方来源并自行选择下载暂存路径，不提供任意网址下载或任意路径写入接口。Rust 保留仓库、平台、资产大小和版本验证；签名通过后的缓存提交、安装尝试标记、离线启动恢复与安装继续由 Rust 持有。\n\n桌面内置 Tauri 更新公钥，要求 minisign 签名同时绑定包内容与版本；下载完成和安装前分别验证，缺失/错误签名、错误架构、安装器错配或版本回退均拒绝安装。`SHA256SUMS.txt` 供手动校验，不能替代更新签名。业务库不随应用安装回滚。",
+        "content": "## 信任与版本边界\n\n应用只从 [maa-verge/maa-verge](https://github.com/maa-verge/maa-verge/releases) 查询已发布版本，再读取所选标签自己的 `latest.json`。清单、平台/架构/安装器对应文件名、版本和 GitHub 资产登记必须匹配；包下载只跟随官方 GitHub 附件 CDN 的 HTTPS 重定向。元数据最多 4 MiB，单包最多 1 GiB，下载核对登记大小并限制停滞时间。\n\n发行列表、`latest.json` 与更新包的 HTTP 传输通过桌面宿主专用 RPC 委托 Bun，复用 `createComponentFetch`、`downloadArchive` 和已保存的下载代理设置。前端桥拒绝该宿主请求；Bun 限定官方来源并自行选择下载暂存路径，不提供任意网址下载或任意路径写入接口。Rust 保留仓库、平台、资产大小和版本验证；签名通过后的缓存提交、安装尝试标记、离线启动恢复与安装继续由 Rust 持有。\n\n桌面内置 Tauri 更新公钥，要求 minisign 签名同时绑定包内容与版本；下载完成和安装前分别验证，缺失/错误签名、错误架构、安装器错配或版本回退均拒绝安装。`SHA256SUMS.txt` 供手动校验，不能替代更新签名。业务库不随应用安装回滚。",
         "verification": "documented-only"
       },
       "relations": [],
       "source": {
         "file": "docs/app-updates.md",
         "pointer": "L94-L101",
-        "sha256": "21ed12862d54099f13244e54eacf742f1b48ca5f75bcee89229f3c078d4b8ce1"
+        "sha256": "9d9a72d8e4d6d394ecd08eeeea06156ce376431ba14e8be8e975a03e1b5f40bb"
       }
     },
     {
@@ -327,7 +327,7 @@
       "source": {
         "file": "docs/app-updates.md",
         "pointer": "L106-L123",
-        "sha256": "21ed12862d54099f13244e54eacf742f1b48ca5f75bcee89229f3c078d4b8ce1"
+        "sha256": "9d9a72d8e4d6d394ecd08eeeea06156ce376431ba14e8be8e975a03e1b5f40bb"
       }
     },
     {
@@ -31883,5 +31883,5 @@
       }
     }
   ],
-  "digest": "06024e4471e0c58981d73bbf0108888871483cc371b755c65680601791fce555"
+  "digest": "2b69fc133f996b9fb8a5e8c0bd21e8982d73513b87913251d89d84247143e197"
 }

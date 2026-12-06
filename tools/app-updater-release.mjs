@@ -14,7 +14,7 @@ import {
 import { desktop, run } from './project.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const repository = 'https://github.com/DeathofBrain/maa-verge';
+const repository = 'https://github.com/maa-verge/maa-verge';
 const signatureLimit = 16 * 1024;
 const platformInstallers = {
   'windows-x86_64': ['windows-exe-x64', 'windows-full-zip-x64'],
