@@ -4,23 +4,34 @@ import TextField from '@/kit/TextField';
 import IconButton from '@/kit/IconButton';
 import Button from '@/kit/Button';
 import { Plus, Trash2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import Select from '@/kit/Select';
 import type { CopilotKind, CopilotOptions } from '@maaverge/contracts';
+import OperatorBadge from '@/shared/game/OperatorBadge';
+import type { OperatorRoster } from './copilot-operators';
 
 export default function CopilotSettings({
   kind,
   count,
   options,
   change,
+  roster,
+  resourceKey,
 }: {
   kind: CopilotKind;
   count: number;
   options: CopilotOptions;
   change: (value: Partial<CopilotOptions>) => void;
+  roster?: OperatorRoster;
+  resourceKey: string;
 }) {
   const operators: { name: string; skill: number }[] = options.additionalOperators;
   const additional = (value: { name: string; skill: number }[]) =>
     change({ additionalOperators: value as CopilotOptions['additionalOperators'] });
+  const [supportDraft, setSupportDraft] = useState(options.supportUnitName);
+  useEffect(() => setSupportDraft(options.supportUnitName), [options.supportUnitName]);
+  const supportNames = [...new Set(roster?.operators.map((operator) => operator.name) ?? [])];
+  const selectedSupport = supportNames.includes(supportDraft) ? supportDraft : '';
   return (
     <details className="cp-settings">
       <summary>执行选项</summary>
@@ -108,11 +119,34 @@ export default function CopilotSettings({
                   className="cp-input"
                   aria-label="助战干员"
                   disabled={options.loopTimes > 1}
-                  value={options.supportUnitName}
-                  onChange={(event) => change({ supportUnitName: event.target.value })}
+                  list="copilot-support-operators"
+                  value={supportDraft}
+                  invalid={!!supportDraft && !selectedSupport}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setSupportDraft(value);
+                    if (!value || supportNames.includes(value)) change({ supportUnitName: value });
+                  }}
+                  onBlur={() => {
+                    if (supportDraft && !selectedSupport) setSupportDraft(options.supportUnitName);
+                  }}
                   placeholder="留空关闭助战"
                   maxLength={80}
                 />
+                <datalist id="copilot-support-operators">
+                  {supportNames.map((name) => (
+                    <option key={name} value={name} />
+                  ))}
+                </datalist>
+                {selectedSupport ? (
+                  <OperatorBadge
+                    name={selectedSupport}
+                    resourceKey={resourceKey}
+                    clientType={roster?.clientType}
+                  />
+                ) : supportDraft ? (
+                  <span className="cp-error-text">请选择识别名单中的干员</span>
+                ) : null}
               </label>
               {options.loopTimes > 1 && (
                 <p className="sp-help">循环执行时关闭助战；使用助战请改为执行 1 次。</p>

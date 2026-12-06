@@ -42,6 +42,14 @@ export default function CopilotRunMonitor({
   stopping,
   kindLabel,
 }: Props) {
+  const activeEntry = run?.copilotEntries?.find((entry) => entry.status === 'running');
+  const sourcePrefix = run?.sourceName?.includes(' · ')
+    ? run.sourceName.split(' · ', 1)[0]
+    : undefined;
+  const runTitle =
+    activeEntry && sourcePrefix
+      ? `${sourcePrefix} · ${activeEntry.title}`
+      : run?.sourceName || run?.planName || activeEntry?.title || '作业执行';
   return (
     <section ref={panelRef} className="sp-section cp-run" aria-label="作业运行状态">
       <header className="cp-run-controls">
@@ -102,11 +110,12 @@ export default function CopilotRunMonitor({
                 {run.copilotKind && `${kindLabel(run.copilotKind)} · `}
                 {deviceName(run.deviceId)}
               </span>
-              <h3>{run.sourceName || run.planName || '作业执行'}</h3>
+              <h3>{runTitle}</h3>
               <p>{run.message}</p>
             </div>
             {run.status === 'running' && (
               <Button
+                variant="danger"
                 className="cp-run-stop"
                 icon={<Square size={15} />}
                 busy={stopping}
@@ -132,7 +141,16 @@ export default function CopilotRunMonitor({
           {run.copilotEntries && (
             <ol className="cp-run-entries">
               {run.copilotEntries.map((entry, index) => (
-                <li key={entry.id}>
+                <li
+                  key={entry.id}
+                  className={
+                    entry.verdict === 'success'
+                      ? 'is-success'
+                      : entry.verdict === 'failure' || entry.status === 'failed'
+                        ? 'is-failure'
+                        : entry.status
+                  }
+                >
                   <span className="cp-sequence">{String(index + 1).padStart(2, '0')}</span>
                   <strong>{entry.title}</strong>
                   <span
