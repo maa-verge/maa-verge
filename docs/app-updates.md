@@ -93,7 +93,7 @@ v0.1.2 起由 `tools/verify-macos-bundle.mjs` 强制验证 `.app` 的资源封�
 
 ## 信任与版本边界
 
-应用只从 [DeathofBrain/maa-verge](https://github.com/DeathofBrain/maa-verge/releases) 查询已发布版本，再读取所选标签自己的 `latest.json`。清单、平台/架构/安装器对应文件名、版本和 GitHub 资产登记必须匹配；包下载只跟随官方 GitHub 附件 CDN 的 HTTPS 重定向。元数据最多 4 MiB，单包最多 1 GiB，下载核对登记大小并限制停滞时间。
+应用只从 [maa-verge/maa-verge](https://github.com/maa-verge/maa-verge/releases) 查询已发布版本，再读取所选标签自己的 `latest.json`。清单、平台/架构/安装器对应文件名、版本和 GitHub 资产登记必须匹配；包下载只跟随官方 GitHub 附件 CDN 的 HTTPS 重定向。元数据最多 4 MiB，单包最多 1 GiB，下载核对登记大小并限制停滞时间。
 
 发行列表、`latest.json` 与更新包的 HTTP 传输通过桌面宿主专用 RPC 委托 Bun，复用 `createComponentFetch`、`downloadArchive` 和已保存的下载代理设置。前端桥拒绝该宿主请求；Bun 限定官方来源并自行选择下载暂存路径，不提供任意网址下载或任意路径写入接口。Rust 保留仓库、平台、资产大小和版本验证；签名通过后的缓存提交、安装尝试标记、离线启动恢复与安装继续由 Rust 持有。
 

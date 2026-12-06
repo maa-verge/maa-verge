@@ -7,7 +7,8 @@ import {
   compareAppVersions,
 } from '@backend/modules/updates/app-release.ts';
 
-const repository = 'https://github.com/DeathofBrain/maa-verge';
+const repository = 'https://github.com/maa-verge/maa-verge';
+const legacyRepository = 'https://github.com/DeathofBrain/maa-verge';
 const names = (version = '0.1.0') => [
   `Maa-Verge_${version}_x64-setup.exe`,
   `Maa-Verge_${version}_x64_zh-CN.msi`,
@@ -94,7 +95,7 @@ test('pagination checks every bounded page before selecting the highest version'
   expect(urls).toEqual(
     [1, 2].map(
       (page) =>
-        `https://api.github.com/repos/DeathofBrain/maa-verge/releases?per_page=100&page=${page}`,
+        `https://api.github.com/repos/maa-verge/maa-verge/releases?per_page=100&page=${page}`,
     ),
   );
   let calls = 0;
@@ -216,7 +217,7 @@ test('release and asset addresses reject foreign hosts, repositories and URL enc
     (url: string) => url.replace('https:', 'http:'),
     (url: string) => url.replace('github.com', 'github.com.evil.test'),
     (url: string) => url.replace('github.com', 'github.com@evil.test'),
-    (url: string) => url.replace('DeathofBrain', 'AnotherOwner'),
+    (url: string) => url.replace('maa-verge/maa-verge', 'AnotherOwner/maa-verge'),
     (url: string) => url + '?download=1',
     (url: string) => url + '#fragment',
     (url: string) => url.replace('/v0.1.0/', '/v0.0.9/'),
@@ -240,6 +241,19 @@ test('release and asset addresses reject foreign hosts, repositories and URL enc
       checkAppRelease(source([{ ...release(), html_url: url }]), windows),
     ).rejects.toThrow('可信');
   }
+});
+
+test('legacy repository URLs are accepted during the GitHub owner migration and normalized', async () => {
+  const entry = release();
+  entry.html_url = entry.html_url.replace(repository, legacyRepository);
+  entry.assets.forEach((asset: any) => {
+    asset.browser_download_url = asset.browser_download_url.replace(repository, legacyRepository);
+  });
+  const result = await checkAppRelease(source([entry]), windows);
+  expect(result.release.url).toBe(`${repository}/releases/tag/v0.1.0`);
+  expect(result.release.assets[0].url).toBe(
+    `${repository}/releases/download/v0.1.0/${encodeURIComponent(names()[0])}`,
+  );
 });
 
 test('build metadata is safely encoded in both tags and filenames', async () => {

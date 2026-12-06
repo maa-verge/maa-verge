@@ -21,7 +21,8 @@ use tauri_plugin_updater::{Update, UpdaterExt};
 use time::{format_description::well_known::Rfc3339, OffsetDateTime};
 use tokio::sync::Mutex as AsyncMutex;
 
-const REPOSITORY_PATH: &str = "/DeathofBrain/maa-verge/releases/";
+const REPOSITORY_PATH: &str = "/maa-verge/maa-verge/releases/";
+const LEGACY_REPOSITORY_PATH: &str = "/DeathofBrain/maa-verge/releases/";
 const MAX_METADATA: usize = 4 * 1024 * 1024;
 const MAX_PACKAGE: u64 = 1024 * 1024 * 1024;
 const MAX_PAGES: usize = 10;
@@ -48,22 +49,28 @@ fn release_url(url: &Url, tag: &str) -> bool {
     clean_https(url)
         && url.host_str() == Some("github.com")
         && url.query().is_none()
-        && url.path() == format!("{REPOSITORY_PATH}tag/{tag}")
+        && [REPOSITORY_PATH, LEGACY_REPOSITORY_PATH]
+            .iter()
+            .any(|prefix| url.path() == format!("{prefix}tag/{tag}"))
 }
 
 fn asset_url(url: &Url, tag: &str) -> bool {
-    let prefix = format!("{REPOSITORY_PATH}download/{tag}/");
     clean_https(url)
         && url.host_str() == Some("github.com")
         && url.query().is_none()
-        && url.path().strip_prefix(&prefix).is_some_and(|name| {
-            !name.is_empty()
-                && name != "."
-                && name != ".."
-                && name
-                    .bytes()
-                    .all(|c| c.is_ascii_alphanumeric() || b"._+-".contains(&c))
-        })
+        && [REPOSITORY_PATH, LEGACY_REPOSITORY_PATH]
+            .iter()
+            .any(|prefix| {
+                let prefix = format!("{prefix}download/{tag}/");
+                url.path().strip_prefix(&prefix).is_some_and(|name| {
+                    !name.is_empty()
+                        && name != "."
+                        && name != ".."
+                        && name
+                            .bytes()
+                            .all(|c| c.is_ascii_alphanumeric() || b"._+-".contains(&c))
+                })
+            })
 }
 
 #[derive(Clone, Debug)]

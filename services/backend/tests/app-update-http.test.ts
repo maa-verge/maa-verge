@@ -11,9 +11,8 @@ const roots: string[] = [];
 const payload = Buffer.from('signed application transport fixture\n'.repeat(2048));
 const sha256 = createHash('sha256').update(payload).digest('hex');
 const archiveUrl =
-  'https://github.com/DeathofBrain/maa-verge/releases/download/v0.2.0/Maa-Verge_0.2.0_x64-setup.exe';
-const manifestUrl =
-  'https://github.com/DeathofBrain/maa-verge/releases/download/v0.2.0/latest.json';
+  'https://github.com/maa-verge/maa-verge/releases/download/v0.2.0/Maa-Verge_0.2.0_x64-setup.exe';
+const manifestUrl = 'https://github.com/maa-verge/maa-verge/releases/download/v0.2.0/latest.json';
 const proxyUrl = 'http://proxy.fixture:7890/';
 const releases = (operationId = 'release-check', page = 1) => ({
   operation: 'releases',
@@ -311,8 +310,8 @@ test('host metadata constructs fixed repository URLs and forces manual redirect 
   expect(await f.service.handle(releases('last-page', 10))).toEqual({ ok: true });
   expect(await f.service.handle(manifest())).toEqual({ ok: true });
   expect(f.requests.map((request) => request.url)).toEqual([
-    'https://api.github.com/repos/DeathofBrain/maa-verge/releases?per_page=100&page=1',
-    'https://api.github.com/repos/DeathofBrain/maa-verge/releases?per_page=100&page=10',
+    'https://api.github.com/repos/maa-verge/maa-verge/releases?per_page=100&page=1',
+    'https://api.github.com/repos/maa-verge/maa-verge/releases?per_page=100&page=10',
     manifestUrl,
   ]);
   expect(f.requests.every((request) => request.redirect === 'manual')).toBe(true);
@@ -362,6 +361,7 @@ for (const patch of [
 for (const destination of [
   'https://release-assets.githubusercontent.com/asset?signature=fixture',
   'https://objects.githubusercontent.com/asset?signature=fixture',
+  'https://github.com/maa-verge/maa-verge/releases/download/v0.2.0/latest.json',
   'https://github.com/DeathofBrain/maa-verge/releases/download/v0.2.0/latest.json',
 ]) {
   test(`host manifest follows a trusted attachment redirect to ${new URL(destination).hostname}`, async () => {
@@ -379,9 +379,9 @@ for (const destination of [
   'http://objects.githubusercontent.com/asset',
   'https://untrusted.test/asset',
   'https://github.com/another/repository/releases/download/v0.2.0/asset',
-  'https://api.github.com/repos/DeathofBrain/maa-verge/releases',
+  'https://api.github.com/repos/maa-verge/maa-verge/releases',
   'https://127.0.0.1/private',
-  'https://github.com/DeathofBrain/maa-verge/releases/download/v0.2.0/asset?override=yes',
+  'https://github.com/maa-verge/maa-verge/releases/download/v0.2.0/asset?override=yes',
   'https://user:fixture-password@objects.githubusercontent.com/asset',
   'https://objects.githubusercontent.com:8443/asset',
   'https://objects.githubusercontent.com/asset#fragment',

@@ -299,7 +299,7 @@ for (const enabled of [true, false]) {
       expect(url).toBe(
         enabled
           ? 'https://mirrorchyan.com/resources/download/synthetic-installer'
-          : 'https://github.com/DeathofBrain/maa-verge/releases/download/v0.2.0/Maa-Verge_0.2.0_x64-setup.exe',
+          : 'https://github.com/maa-verge/maa-verge/releases/download/v0.2.0/Maa-Verge_0.2.0_x64-setup.exe',
       );
       return new Response(payload, { headers: { 'content-length': String(payload.length) } });
     }) as typeof fetch);
