@@ -525,7 +525,7 @@ test('signed full DMGs are the only macOS manifest targets and retain complete i
       const filename = `Maa-Verge_${version}_${arch}.dmg`;
       assert.equal(
         manifest.platforms[target].url,
-        `https://github.com/DeathofBrain/maa-verge/releases/download/v${version}/${filename}`,
+        `https://github.com/maa-verge/maa-verge/releases/download/v${version}/${filename}`,
       );
       assert.equal(
         manifest.platforms[target].signature,
