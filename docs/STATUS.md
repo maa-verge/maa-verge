@@ -1,9 +1,13 @@
 # 开发状态
 
-## v0.1.5 发版准备（Windows x64，2026-12-07）
+## v0.1.5 正式发布（Windows x64，2026-12-07）
 
-- PR #46、PR #47 与发布前置 PR #48 已合入 `main`，应用更新、作业中心交互、仓库迁移后的发行入口和知识生成门禁均已同步。
-- 应用版本统一为 `0.1.5`，新增 [v0.1.5 发行说明](releases/v0.1.5.md)。当前公开正式版仍为 v0.1.4，v0.1.5 需通过该提交的完整 Checks、四宿主签名构建和草稿资产核对后发布。
+- [v0.1.5 正式版](https://github.com/maa-verge/maa-verge/releases/tag/v0.1.5) 已于北京时间 **2026-12-07 03:10:17** 公开，Release 数值 ID 为 `471451279`，非草稿、非预发布，GitHub `releases/latest` 已确认为本版。不可变标签 `v0.1.5` 指向提交 `76910fc2c626f1ca3f14b62dd43ddf946b6a09d6`，未移动旧标签或覆盖旧资产。
+- PR #46、PR #47 与发布前置 PR #48、#49 已合入 `main`，应用更新、作业中心交互、仓库迁移后的发行入口、知识生成门禁和版本说明均已同步。
+- 精确提交的 [完整 Checks 47682397290](https://github.com/maa-verge/maa-verge/actions/runs/47682397290) 第 2 次 attempt 全部成功，包含 `full-validation`。首轮 Windows/macOS 更新用例出现状态竞态，按失败作业重跑后恢复，未跳过测试或修改断言。[签名发行 47686113508](https://github.com/maa-verge/maa-verge/actions/runs/47686113508) 的版本门禁、Windows、macOS Apple Silicon、macOS Intel、Linux 构建以及草稿资产校验全部成功。
+- 正式 Release 包含 **11 项已上传资产**，包括 Windows EXE／完整 ZIP、两种 macOS DMG、Linux AppImage、四个更新签名、`latest.json` 和 `SHA256SUMS.txt`。`latest.json` 的四个平台目标、签名、发行说明和下载地址已核对，均指向 `maa-verge/maa-verge` 的 `v0.1.5` 正式路径。
+- 本地发行资产测试 **35/35**、作业中心后端测试 **126/126**、桌面 TypeScript 检查、Vite 构建、作业中心 UI Edge 回归 **22/22**、`node tools/app-updater-release.mjs check --tag v0.1.5` 和 Agent 产品知识同步检查通过。未新增外观断言。
+- 以上验证覆盖发行构建、安装包和合成回归，不代表真实游戏、真实模型供应商、真实设备或所有系统版本的实机验收。Windows 仍无发布者签名，macOS 仍为 ad-hoc 签名且未完成 Developer ID 签名与公证。
 
 ## v0.1.4 正式发布（2026-11-05）
 
