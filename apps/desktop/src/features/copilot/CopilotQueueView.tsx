@@ -27,6 +27,7 @@ import Tabs from '@/kit/Tabs';
 import StatusPill from '@/kit/StatusPill';
 import SelectAll from '@/shared/ui/SelectAll';
 import CopilotSettings from './CopilotSettingsView';
+import type { OperatorRoster } from './copilot-operators';
 
 type ContextMenuBinding = {
   onContextMenu: (event: MouseEvent<HTMLElement>) => void;
@@ -51,6 +52,8 @@ type Props = {
   remove: (id: string) => void;
   openRecord: (record: CopilotRecord, origin?: 'library' | 'preview') => void;
   options: (patch: Partial<CopilotOptions>) => void;
+  roster?: OperatorRoster;
+  resourceKey: string;
   saveState: string;
   saveError: string;
   flush: () => Promise<void>;
@@ -91,6 +94,8 @@ export default function CopilotQueueView({
   remove,
   openRecord,
   options,
+  roster,
+  resourceKey,
   saveState,
   saveError,
   flush,
@@ -153,6 +158,19 @@ export default function CopilotQueueView({
             }
           >
             清除未选
+          </Button>
+          <Button
+            variant="text"
+            aria-label="清除已勾选项"
+            disabled={!workspace?.queue.some((entry) => entry.enabled)}
+            onClick={() =>
+              edit((value) => ({
+                ...value,
+                queue: value.queue.filter((entry) => !entry.enabled),
+              }))
+            }
+          >
+            清除已选
           </Button>
         </header>
         <div className="cp-preview-selection">
@@ -278,6 +296,8 @@ export default function CopilotQueueView({
               count={enabledCount}
               options={workspace.options}
               change={options}
+              roster={roster}
+              resourceKey={resourceKey}
             />
             <div className="cp-save-state" role="status">
               {saveState}
@@ -341,7 +361,7 @@ export default function CopilotQueueView({
         )}
         <Button
           className="cp-start"
-          variant="primary"
+          variant={running ? 'danger' : 'primary'}
           icon={running ? <Square size={16} /> : <Play size={16} />}
           busy={running ? stopping : starting}
           disabled={running ? stopping : !!disabledReason || starting}

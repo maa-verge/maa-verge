@@ -117,6 +117,17 @@ export default function ExecutionPage({ snapshot, run: summary, onRunUpdate, onP
       </section>
     );
 
+  const activeCopilotEntry = isCopilotRun(run)
+    ? run.copilotEntries?.find((entry) => entry.status === 'running')
+    : undefined;
+  const sourcePrefix = run.sourceName?.includes(' · ')
+    ? run.sourceName.split(' · ', 1)[0]
+    : undefined;
+  const displayTitle =
+    activeCopilotEntry && sourcePrefix
+      ? `${sourcePrefix} · ${activeCopilotEntry.title}`
+      : runDisplayName(run, snapshot.plans);
+
   const device = snapshot.devices.find((item) => item.id === run.deviceId);
   const tasks = run.tasks || [];
   const completed = tasks.filter((task) => task.status === 'completed').length;
@@ -161,7 +172,7 @@ export default function ExecutionPage({ snapshot, run: summary, onRunUpdate, onP
     <section className="exec-page" aria-label="任务表执行页面">
       <PageHeading
         className="exec-header"
-        title={runDisplayName(run, snapshot.plans)}
+        title={displayTitle}
         text={localizeExecutionMessage(run.message)}
         eyebrow={
           <div className="exec-eyebrow">
@@ -242,7 +253,10 @@ export default function ExecutionPage({ snapshot, run: summary, onRunUpdate, onP
               </div>
               <ol className="exec-outcomes">
                 {run.copilotEntries.map((entry, index) => (
-                  <li key={entry.id} className={entry.status}>
+                  <li
+                    key={entry.id}
+                    className={`${entry.status}${entry.verdict === 'success' ? ' is-success' : ''}`}
+                  >
                     <div className="exec-outcome-heading">
                       <h3>
                         {index + 1}. {entry.title}

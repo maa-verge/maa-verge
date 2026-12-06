@@ -260,6 +260,11 @@
   padding: 14px 0;
   border-top: 1px solid var(--line);
 }
+.exec-outcomes > li.is-success {
+  margin-inline: -18px;
+  padding-inline: 18px;
+  background: color-mix(in srgb, var(--success) 9%, var(--surface));
+}
 .exec-outcome-heading {
   display: flex;
   flex-wrap: wrap;

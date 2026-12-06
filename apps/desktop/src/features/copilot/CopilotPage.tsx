@@ -299,6 +299,11 @@ export default function CopilotPage({
   const queueProblem = enabled.find(
     (entry) => queueRecords[entry.versionId]?.compatibility.status !== 'ready',
   );
+  const supportUnitName = workspace?.options.supportUnitName ?? '';
+  const supportUnitProblem =
+    kind === 'Copilot' &&
+    supportUnitName &&
+    (!roster || !roster.operators.some((operator) => operator.name === supportUnitName));
   const disabledReason = !selectedDevice
     ? '请选择目标设备'
     : checking
@@ -314,9 +319,11 @@ export default function CopilotPage({
                 ? '正在检查作业版本'
                 : queueProblem
                   ? '队列含不可用作业，请查看原因并移除或取消勾选'
-                  : saveError
-                    ? '请先重试保存配置'
-                    : ''));
+                  : supportUnitProblem
+                    ? '助战干员不在当前设备的识别名单中，请重新选择或清空'
+                    : saveError
+                      ? '请先重试保存配置'
+                      : ''));
   const setKind = (value: CopilotKind) => {
     if (value === currentQueueKind.current) return;
     // Consume external navigation without clearing the monitored runId.
@@ -1590,6 +1597,8 @@ export default function CopilotPage({
             remove={remove}
             openRecord={openRecord}
             options={options}
+            roster={roster}
+            resourceKey={resourceKey}
             saveState={saveState}
             saveError={saveError}
             flush={flush}
