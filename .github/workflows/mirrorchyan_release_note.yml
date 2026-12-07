@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   mirrorchyan:
-    if: ${{ github.repository_owner == 'DeathofBrain' }}
+    if: ${{ github.repository_owner == 'maa-verge' }}
     runs-on: macos-latest
     steps:
       - uses: MirrorChyan/release-note-action@v1
@@ -24,7 +24,7 @@ jobs:
           mirrorchyan_rid: maa-verge
           version_name: ${{ inputs.tag || github.event.release.tag_name }}
 
-          owner: DeathofBrain
+          owner: maa-verge
           repo: maa-verge
           github_token: ${{ secrets.GITHUB_TOKEN }}
           upload_token: ${{ secrets.MirrorChyanUploadToken }}

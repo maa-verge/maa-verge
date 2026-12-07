@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   mirrorchyan:
-    if: ${{ github.repository_owner == 'DeathofBrain' }}
+    if: ${{ github.repository_owner == 'maa-verge' }}
     runs-on: macos-latest
     strategy:
       fail-fast: false
@@ -45,7 +45,7 @@ jobs:
           os: ${{ matrix.os }}
           arch: ${{ matrix.arch }}
 
-          owner: DeathofBrain
+          owner: maa-verge
           repo: maa-verge
           github_token: ${{ secrets.GITHUB_TOKEN }}
           upload_token: ${{ secrets.MirrorChyanUploadToken }}
